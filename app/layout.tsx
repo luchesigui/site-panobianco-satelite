@@ -42,7 +42,7 @@ const organizationSchema = {
 		{
 			"@type": "OpeningHoursSpecification",
 			dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-			opens: "06:00",
+			opens: "05:00",
 			closes: "23:00",
 		},
 		{

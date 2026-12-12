@@ -450,7 +450,7 @@ export default function Home() {
 							<div className="space-y-4">
 								<div className="flex items-center justify-between border-b border-white/30 pb-4 text-[1.5rem]">
 									<span>Segunda a Sexta</span>
-									<span>06:00 - 23:00</span>
+									<span>05:00 - 23:00</span>
 								</div>
 								<div className="flex items-center justify-between border-b border-white/30 pb-4 text-[1.5rem]">
 									<span>Sábado</span>

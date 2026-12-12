@@ -56,7 +56,7 @@ export function GET() {
 		"| Avulso | R$ 159,90 | Pagamento mês a mês |",
 		"",
 		"## Horários de Funcionamento",
-		"- Segunda a sexta: 06:00 às 23:00",
+		"- Segunda a sexta: 05:00 às 23:00",
 		"- Sábado: 08:00 às 18:00",
 		"- Domingo e feriados: 09:00 às 13:00",
 		"",

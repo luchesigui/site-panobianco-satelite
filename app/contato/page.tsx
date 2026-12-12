@@ -103,7 +103,7 @@ export default function Contato() {
 								<div className="space-y-4">
 									<div className="flex items-center justify-between border-b border-pb-graphite/15 pb-3">
 										<span className="text-pb-graphite/80">Segunda à Sexta</span>
-										<span>06:00 - 23:00</span>
+										<span>05:00 - 23:00</span>
 									</div>
 									<div className="flex items-center justify-between border-b border-pb-graphite/15 pb-3">
 										<span className="text-pb-graphite/80">Sábado</span>
