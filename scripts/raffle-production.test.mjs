@@ -201,3 +201,13 @@ test('replacement of a run is isolated and requires confirmed debt', async () =>
   const recovery = options(store, { mode: 'live', key: config.key, replacementOf: live.key, recoverOnly: true });
   assert.equal((await runRafflePeriod(recovery)).status, 'already_sent');
 });
+
+test('live render without release never sends and release uses exact saved payload', async()=>{
+  const store=memoryStore(); let sends=0;
+  const first=await runRafflePeriod(options(store,{...live,allowSend:false,isCandidateEligible:async()=>true,send:async(payload,key)=>{sends++;return 'bad';}}));
+  assert.equal(first.status,'rendered'); assert.equal(sends,0);
+  assert.equal((await store.read()).data.status,'rendered');
+  const released=await runRafflePeriod(options(store,{...live,recoverOnly:true,send:async(payload,key)=>{sends++;assert.equal(key,live.key);assert.equal(payload.text,'Outra Pessoa');return 'release-receipt';}}));
+  assert.equal(released.status,'sent'); assert.equal(sends,1);
+  assert.equal((await store.read()).data.receipt,'release-receipt');
+});

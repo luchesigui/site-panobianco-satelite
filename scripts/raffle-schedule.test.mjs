@@ -82,7 +82,7 @@ test('workflow is manual-dispatch only and exposes live with no shared concurren
   const yaml = readFileSync(new URL('../.github/workflows/weekly-raffle.yml', import.meta.url), 'utf8');
   assert.doesNotMatch(yaml, /^\s*schedule:/m);
   assert.doesNotMatch(yaml, /RAFFLE_CRON|RAFFLE_PRODUCTION_ENABLED|watchdog|schedule-keepalive/);
-  assert.match(yaml, /options: \[mock, preflight, live, recover, replace\]\s+default: mock/);
+  assert.match(yaml, /options: \[mock, preflight, live, release, recover, replace\]\s+default: mock/);
   assert.doesNotMatch(yaml, /^\s*concurrency:/m);
   assert.match(yaml, /--authorize-only[\s\S]*npm run dev/);
 });

@@ -67,3 +67,9 @@ test('CLI check and authorization exit before any private state or delivery conf
   assert.equal(invalid.status, 1);
   assert.equal(JSON.parse(invalid.stderr).stage, 'configuration');
 });
+
+test('release addresses only an existing key and never draws', ()=>{
+  const release = resolveCloudRun({...manual, RAFFLE_MODE:'release', RAFFLE_PERIOD:'live-run-101-1'});
+  assert.deepEqual(release, {mode:'live', key:'live-run-101-1', recoverOnly:true, releaseOnly:true});
+  for (const period of [undefined,'2026-12-13','live-run-101-0','mock-1']) assert.throws(()=>resolveCloudRun({...manual,RAFFLE_MODE:'release',RAFFLE_PERIOD:period}));
+});

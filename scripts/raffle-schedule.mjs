@@ -47,9 +47,11 @@ export function resolveRaffleRun(input) {
   }
   if (mode === 'mock') return {mode, key: 'mock-' + runId, recoverOnly: false};
   if (mode === 'preflight') return {mode};
-  if (mode === 'recover') {
+  if (mode === 'recover' || mode === 'release') {
+    if (mode === 'release' && (typeof period !== 'string' || !/^live-run-[1-9][0-9]*-[1-9][0-9]*(?:-replacement)?$/.test(period))) refuse();
     const target = originalKey(period, true);
     const config = {mode: 'live', key: target, recoverOnly: true};
+    if (mode === 'release') config.releaseOnly = true;
     if (target.endsWith('-replacement')) config.replacementOf = target.replace(/-replacement$/, '');
     return config;
   }

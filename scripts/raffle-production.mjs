@@ -24,7 +24,7 @@ function checkTarget(key) {
   throw new Error('Invalid legacy or attempt target.');
 }
 
-export async function runRafflePeriod({ store, key, mode, loadMembers, renderEmail, send, randomIndex, now = () => new Date(), recoverOnly = false, isCandidateEligible, replacementOf, runId, attempt, referenceDate }) {
+export async function runRafflePeriod({ store, key, mode, loadMembers, renderEmail, send, randomIndex, now = () => new Date(), recoverOnly = false, allowSend = true, isCandidateEligible, replacementOf, runId, attempt, referenceDate }) {
   if (!['mock', 'live'].includes(mode) || typeof key !== 'string' || !/^(mock|live)-[a-z0-9-]{1,70}$/.test(key) || !key.startsWith(`${mode}-`)) throw new Error('Invalid raffle period.');
   const identity = {};
   if (replacementOf !== undefined) {
@@ -79,6 +79,7 @@ export async function runRafflePeriod({ store, key, mode, loadMembers, renderEma
     const payload = await renderEmail(record.data);
     record = await store.update(key, { ...record.data, status: 'rendered', payload }, record.revision);
   }
+  if (!allowSend) return { status: 'rendered' };
   record = await store.update(key, { ...record.data, status: 'sending', sendingAt: retry ? record.data.sendingAt : now().toISOString() }, record.revision);
   checkRecord(record.data);
   // The checkpoint and its readback can outlast the remaining retry window.

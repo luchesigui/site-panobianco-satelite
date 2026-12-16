@@ -50,7 +50,7 @@ async function main() {
   const store=new GitRaffleStore(stateDir);
   const dir=await mkdtemp(path.join(process.env.CAPTURE_TEMP_ROOT||tmpdir(),'raffle-weekly-'));
   try {
-    const result=await runRafflePeriod({...config,store,
+    const result=await runRafflePeriod({...config,store,allowSend:config.mode==='mock'||config.recoverOnly===true,
       loadMembers:async()=>{
         stage='eligibility';
         if(config.mode==='mock') return Array.from({length:12},(_,i)=>({idMember:i+1,firstName:i===11?'Pessoa':'Participante',lastName:i===11?'Ficticia':String(i+1).padStart(2,'0'),displayName:i===11?'Pessoa Ficticia':`Participante ${String(i+1).padStart(2,'0')}`}));

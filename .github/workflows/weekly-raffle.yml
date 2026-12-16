@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Live and its reruns create NEW draws. Use recover to resume an existing result.'
+        description: 'Live creates and renders a NEW draw without sending. Release sends its saved result at 20h.'
         type: choice
-        options: [mock, preflight, live, recover, replace]
+        options: [mock, preflight, live, release, recover, replace]
         default: mock
       period:
         description: 'Live optional reference YYYY-MM-DD. Recover/replace target live-run-ID-ATTEMPT or legacy YYYY-MM-DD/live-YYYY-MM-DD'
@@ -78,7 +78,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/raffle-weekly-cloud.mjs --authorize-only
-          if [[ "$RAFFLE_MODE" == preflight ]]; then
+          if [[ "$RAFFLE_MODE" == preflight || "$RAFFLE_MODE" == release ]]; then
             node scripts/raffle-weekly-cloud.mjs
             exit
           fi
