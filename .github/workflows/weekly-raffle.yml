@@ -1,20 +1,17 @@
 name: Weekly Panobianco raffle
+# External scheduler dispatches live; each run and rerun attempt is a new draw.
+run-name: Raffle / ${{ inputs.mode || 'mock' }} / attempt ${{ github.run_attempt }}
 
 on:
-  schedule:
-    - cron: '0 11 * * 0'
-      timezone: America/Sao_Paulo
-    - cron: '30 12 * * 0'
-      timezone: America/Sao_Paulo
   workflow_dispatch:
     inputs:
       mode:
-        description: 'mock: fictional; preflight: active pool; recover: saved result; replace: authorized indebted-winner replacement'
+        description: 'Live and its reruns create NEW draws. Use recover to resume an existing result.'
         type: choice
-        options: [mock, preflight, recover, replace]
+        options: [mock, preflight, live, recover, replace]
         default: mock
       period:
-        description: 'Recovery/replacement: original Sunday YYYY-MM-DD'
+        description: 'Live optional reference YYYY-MM-DD. Recover/replace target live-run-ID-ATTEMPT or legacy Sunday YYYY-MM-DD'
         type: string
         required: false
   push:
@@ -28,28 +25,11 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: panobianco-weekly-raffle
-  cancel-in-progress: false
-
 jobs:
-  schedule-keepalive:
-    if: github.event_name == 'schedule' && vars.RAFFLE_PRODUCTION_ENABLED == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/github-script@v7
-        with:
-          script: |
-            const { keepScheduleActive } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/raffle-keepalive.mjs`);
-            core.info(await keepScheduleActive({ github, owner: context.repo.owner, repo: context.repo.repo }));
   raffle:
-    if: github.event_name != 'schedule' || vars.RAFFLE_PRODUCTION_ENABLED == 'true'
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/ci/raffle-cloud-acceptance') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -81,7 +61,7 @@ jobs:
       - name: Execute authorized mode
         working-directory: source
         env:
-          RAFFLE_MODE: ${{ github.event_name == 'schedule' && (github.event.schedule == '30 12 * * 0' && 'watchdog' || 'live') || inputs.mode || 'mock' }}
+          RAFFLE_MODE: ${{ inputs.mode || 'mock' }}
           RAFFLE_PERIOD: ${{ inputs.period }}
           RAFFLE_STATE_DIR: ${{ github.workspace }}/state
           CAPTURE_TEMP_ROOT: ${{ runner.temp }}
@@ -97,7 +77,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$RAFFLE_MODE" == preflight || "$RAFFLE_MODE" == watchdog ]]; then
+          node scripts/raffle-weekly-cloud.mjs --authorize-only
+          if [[ "$RAFFLE_MODE" == preflight ]]; then
             node scripts/raffle-weekly-cloud.mjs
             exit
           fi

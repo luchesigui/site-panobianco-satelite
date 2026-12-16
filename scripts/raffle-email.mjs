@@ -31,15 +31,17 @@ export async function sendRaffleEmail({ apiKey, payload, idempotencyKey, fetchIm
   return result.id;
 }
 
-export function buildRaffleEmail({ winner, video, from, to, mode }) {
+export function buildRaffleEmail({ winner, video, from, to, mode, key }) {
   if (!['mock', 'live'].includes(mode)) throw new Error('Invalid raffle email mode.');
   if (typeof winner?.name !== 'string' || !winner.name.trim() || !Number.isSafeInteger(winner.id) || winner.id < 1) throw new Error('Invalid winner details.');
   if (!Buffer.isBuffer(video) || !video.length || video.length > 18 * 1024 * 1024) throw new Error('Video missing or exceeds attachment limit.');
   if (![from, to].every(value => typeof value === 'string' && !/[\r\n]/.test(value) && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value.match(/<([^<>]+)>$/)?.[1] || value))) throw new Error('Invalid email address.');
+  const tag = mode === 'live' && /^live-run-[1-9]\d{0,19}-[1-9]\d{0,9}(-replacement)?$/.test(key)
+    ? ' [' + key + ']' : '';
   return {
     from,
     to: [to],
-    subject: `${mode === 'mock' ? '[TESTE] ' : ''}Resultado do sorteio semanal Panobianco`,
+    subject: `${mode === 'mock' ? '[TESTE] ' : ''}Resultado do sorteio semanal Panobianco${tag}`,
     text: [
       mode === 'mock' ? 'TESTE de automação com vencedor fictício. Não publicar.' : 'Sorteio da semana concluído.',
       '', `Aluno: ${winner.name}`, `ID do aluno: ${winner.id}`, '',

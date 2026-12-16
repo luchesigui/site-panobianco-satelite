@@ -48,3 +48,12 @@ test('send returns a provider receipt with explicit idempotency and no retries',
   assert.equal(id, 'fixture-message');
   assert.equal(calls, 1);
 });
+
+test('different live attempts remain distinguishable without exposing participants in the subject', () => {
+  const base = { mode: 'live', winner: {id: 7, name: 'Synthetic marker'}, video: Buffer.from('fixture'),
+    from: 'sender@example.com', to: 'recipient@example.com' };
+  for (const key of ['live-run-123-1', 'live-run-123-2', 'live-run-123-1-replacement']) {
+    assert.equal(buildRaffleEmail({...base, key}).subject, 'Resultado do sorteio semanal Panobianco [' + key + ']');
+  }
+  assert.equal(buildRaffleEmail({...base, key: 'live-2026-12-13'}).subject, 'Resultado do sorteio semanal Panobianco');
+});

@@ -25,7 +25,7 @@ const store={
  update:async(key,data,expected)=>{if(saved?.revision!==expected)throw new Error('Conflict');return saved={data:structuredClone(data),revision:String(++revision)};},
 };
 const checked=[];
-await runRafflePeriod({store,key:'live-local-candidate-acceptance',mode:'live',
+await runRafflePeriod({store,key:'live-run-1-1',runId:'1',attempt:'1',mode:'live',
  loadMembers:async()=>[reported,...pool.filter(m=>m.idMember!==memberId)],
  randomIndex:()=>0,
  isCandidateEligible:async member=>{

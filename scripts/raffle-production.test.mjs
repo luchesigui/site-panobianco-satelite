@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { runRafflePeriod } from './raffle-production.mjs';
 
+const live = { mode: 'live', key: 'live-run-101-1', runId: '101', attempt: '1' };
 const members = [{ idMember: 1, firstName: 'Pessoa', lastName: 'Ficticia', displayName: 'Pessoa Ficticia' }, { idMember: 2, firstName: 'Outra', lastName: 'Pessoa', displayName: 'Outra Pessoa' }];
 function memoryStore() {
   let saved = null; let version = 0;
@@ -38,7 +39,7 @@ test('replacement requires an existing sent indebted winner and preserves its ch
 
 test('live selection validates the candidate, rejects debt, and saves only the approved winner', async () => {
   const store = memoryStore(); const checked = [];
-  await runRafflePeriod(options(store, { mode:'live', key:'live-fixture', randomIndex:()=>0,
+  await runRafflePeriod(options(store, { ...live, randomIndex:()=>0,
     isCandidateEligible: async member => { checked.push(member.idMember); return member.idMember === 2; } }));
   assert.deepEqual(checked,[1,2]);
   const saved = (await store.read()).data;
@@ -48,13 +49,13 @@ test('live selection validates the candidate, rejects debt, and saves only the a
 
 test('live candidate API failure never records a winner or sends an email', async () => {
   const store = memoryStore(); let sends=0;
-  await assert.rejects(runRafflePeriod(options(store, { mode:'live',key:'live-fixture',isCandidateEligible:async()=>{throw new Error('financial failure');},send:async()=>{sends++;} })),/financial failure/);
+  await assert.rejects(runRafflePeriod(options(store, { ...live,isCandidateEligible:async()=>{throw new Error('financial failure');},send:async()=>{sends++;} })),/financial failure/);
   assert.equal(sends,0); assert.equal((await store.read()).data.winner,undefined);
 });
 
 test('live draw refuses to run without financial validation', async () => {
   const store = memoryStore();
-  await assert.rejects(runRafflePeriod(options(store,{mode:'live',key:'live-fixture'})),/validation/);
+  await assert.rejects(runRafflePeriod(options(store,{...live})),/validation/);
   assert.equal(await store.read(),null);
 });
 
@@ -98,7 +99,7 @@ test('ambiguous claimed state and missing recovery do not trigger a draw', async
 
 test('concurrent period attempts commit and send one winner only', async () => {
   const store = memoryStore(); let selections = 0; let sends = 0;
-  const config = options(store, { randomIndex: () => { selections++; return 0; }, send: async () => { sends++; return 'fixture-receipt'; } });
+  const config = options(store, { ...live, isCandidateEligible: async () => true, randomIndex: () => { selections++; return 0; }, send: async () => { sends++; return 'fixture-receipt'; } });
   const results = await Promise.allSettled([runRafflePeriod(config), runRafflePeriod(config)]);
   assert.equal(results.filter(x => x.status === 'fulfilled').length, 1);
   assert.equal(selections, 1); assert.equal(sends, 1);
@@ -106,11 +107,97 @@ test('concurrent period attempts commit and send one winner only', async () => {
 
 test('persists selection before rendering and skips an already sent period', async () => {
   const store = memoryStore(); let renders = 0; let selections = 0; let sends = 0;
-  const config = options(store, { randomIndex: () => { selections++; return 1; }, renderEmail: async ({ winner }) => {
+  const config = options(store, { ...live, isCandidateEligible: async () => true, randomIndex: () => { selections++; return 1; }, renderEmail: async ({ winner }) => {
     assert.equal((await store.read()).data.status, 'selected'); renders++; return { text: winner.name };
   }, send: async () => { assert.equal((await store.read()).data.status, 'sending'); sends++; return 'fixture-receipt'; } });
   assert.equal((await runRafflePeriod(config)).status, 'sent');
   assert.equal((await runRafflePeriod(config)).status, 'already_sent');
   assert.equal(selections, 1); assert.equal(renders, 1); assert.equal(sends, 1);
   assert.equal((await store.read()).data.winner.id, 2);
+});
+
+test('mock uses the fixed last fixture without selection or financial calls', async () => {
+  const store = memoryStore();
+  const forbidden = () => assert.fail('unexpected selection');
+  await runRafflePeriod(options(store, { randomIndex: forbidden, isCandidateEligible: forbidden }));
+  assert.equal((await store.read()).data.winner.id, 2);
+});
+
+test('independent attempts preserve claim identity and isolate uncertain sends', async () => {
+  const rows = new Map();
+  const store = {
+    read: key => rows.get(key)?.read(),
+    create(key, data) {
+      assert.equal(data.status, 'claimed');
+      assert.equal(data.runId, '101');
+      assert.equal(key, 'live-run-101-' + data.attempt);
+      assert.equal(data.referenceDate, '2026-11-15');
+      assert.ok(!rows.has(key));
+      rows.set(key, memoryStore());
+      return rows.get(key).create(key, data);
+    },
+    update: (key, ...args) => rows.get(key).update(key, ...args),
+  };
+  let selections = 0;
+  const deliveries = [];
+  const config = options(store, {
+    ...live, referenceDate: '2026-11-15', isCandidateEligible: () => true,
+    randomIndex: () => selections++,
+    send(payload, key) {
+      deliveries.push([key, payload.text]);
+      if (deliveries.length === 1) throw new Error('timeout');
+      return 'receipt';
+    },
+  });
+  await assert.rejects(runRafflePeriod(config), /timeout/);
+  const next = { ...config, attempt: '2', key: 'live-run-101-2' };
+  await runRafflePeriod(next);
+  await runRafflePeriod(options(store, { mode: 'live', key: live.key, recoverOnly: true, send: config.send }));
+  assert.equal((await runRafflePeriod(next)).status, 'already_sent');
+  assert.equal(selections, 2);
+  assert.deepEqual(deliveries, [[live.key, members[0].displayName], [next.key, members[1].displayName], deliveries[0]]);
+});
+
+test('live rejects inconsistent requests and saved identities before sending', async () => {
+  const store = memoryStore();
+  const config = options(store, { ...live, send: () => assert.fail('unexpected send') });
+  await assert.rejects(runRafflePeriod({ ...config, attempt: '2' }), /mismatch/);
+  await assert.rejects(runRafflePeriod({ ...config, recoverOnly: true }), /No saved/);
+  await store.create(live.key, { ...live, schema: 1, status: 'rendered', runId: '102' });
+  await assert.rejects(runRafflePeriod(config), /mismatch/);
+});
+
+test('legacy recovery reuses the original delivery key', async () => {
+  const key = 'live-2026-11-15';
+  await assert.rejects(runRafflePeriod(options(memoryStore(), {
+    mode: 'live', key: 'live-2026-11-16', recoverOnly: true,
+  })), /legacy/);
+  const store = memoryStore();
+  await store.create(key, { key, mode: 'live', schema: 1, status: 'rendered', payload: { text: 'fixture' } });
+  await runRafflePeriod(options(store, {
+    mode: 'live', key, recoverOnly: true,
+    send(payload, id) {
+      assert.equal(id, key);
+      assert.equal(payload.text, 'fixture');
+    },
+  }));
+});
+
+test('replacement of a run is isolated and requires confirmed debt', async () => {
+  const store = memoryStore();
+  const original = { revision: '1', data: { ...live, schema: 1, status: 'sent', winner: { id: 1 } } };
+  const read = store.read;
+  store.read = key => key === live.key ? structuredClone(original) : read();
+  const config = options(store, {
+    mode: 'live', key: live.key + '-replacement', replacementOf: live.key,
+    randomIndex: () => 0, isCandidateEligible: member => member.idMember !== 1,
+  });
+  await assert.rejects(runRafflePeriod({ ...config, isCandidateEligible: () => true }), /debt/);
+  await runRafflePeriod(config);
+  const { data } = await read();
+  assert.equal(data.winner.id, 2);
+  assert.equal(data.replacementOf, live.key);
+  assert.equal(data.originalRevision, original.revision);
+  const recovery = options(store, { mode: 'live', key: config.key, replacementOf: live.key, recoverOnly: true });
+  assert.equal((await runRafflePeriod(recovery)).status, 'already_sent');
 });
