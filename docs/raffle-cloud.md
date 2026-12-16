@@ -17,13 +17,7 @@ The manual live input `period` is an optional reference date such as `2026-12-13
 
 ## Alerts and monitoring
 
-Bianca's external Hermes monitor observes GitHub runs and private receipts, alerts Guilherme and announces the confirmed result in WhatsApp. The Python helpers and offline monitor model in this repository remain simulation only; the workflow has no watchdog job. The runner logs sanitized failure codes. Alert simulation is separate from result delivery, including the existing TESTE delivery in the hosted mock.
-
-The workflow title identifies the mode before Node starts. The offline helper `projectAttempt` maps an attempt response to the monitor shape and rejects rounded numeric IDs. A future read-only adapter must scope runs to this repository, main and weekly-raffle.yml, include every attempt, preserve exact decimal IDs and project each to `{runId, attempt, mode, eventName, conclusion, jobs?}`. A latest-attempt-only list can hide previous failures. Exclude legacy date-based runs from the new projection. A separate trusted reader returns only `{key, status}` or a verified absence for each attempt. It must reject incomplete queries. Do not copy participant records or email payloads. A sent checkpoint means provider acceptance. Inbox delivery requires separate verification.
-
-The observer reports known live failures on any day, including configuration and startup failures. It checks every completed attempt for its own receipt. Sunday at 12:30 São Paulo is an observation deadline for the expected scheduled live, including an unfinished one. It never gates live. Manual draws, watchdogs and schedules marked `expectedSchedule: false` cannot cover a missing weekly run. A trusted calendar or independent log of expected occurrences could supply that monitoring context. No such service is configured.
-
-Source reads time out after 15 seconds by default. Alert attempts use atomic 60-second leases, stable messages, an idempotent channel, explicit matching delivery receipts and at most three attempts per key. Separate keys track source outages, missing weekly runs and individual attempts. The simulated incident store's `pendingKeys()` reconciles lost replies after an attempt leaves the observation interval. Any future activation needs independent polling, health monitoring, durable storage, bounded transport waits, escalation of exhausted attempts and separate approval.
+Bianca's external Hermes routines observe GitHub runs and private receipts, alert Guilherme and announce the confirmed result in WhatsApp. The workflow runner logs sanitized failure codes and sends no operational alert. Alerting is separate from result delivery, including the existing TESTE delivery in the hosted mock.
 
 ## Schedule
 `weekly-raffle.yml` is manual-dispatch only. Bianca's cron in the Hermes Bianca profile dispatches Sunday 11:00 America/Sao_Paulo and monitors results. GitHub's native schedule, schedule keepalive and watchdog job are intentionally absent, so only one scheduler can trigger a weekly draw. Grok Bot must not trigger or announce raffles. No production variable gates a manual live dispatch.
@@ -47,7 +41,6 @@ Recovery after render failure uses the saved snapshot. Recovery after uncertain 
 ## Modes
 
 - Manual live uses the attempt identity above. Rerunning an older revision executes that revision's workflow. This change does not migrate previous runs.
-- The offline monitor and alert scripts are for simulation only and cannot draw.
 - Manual mock, the default, uses a fixed fictional result, skips EVO and never selects a winner. Hosted acceptance still sends a TESTE message and rechecks the same mock checkpoint. Do not use the hosted workflow for offline tests.
 - Manual preflight checks the fresh candidate pool without financial lookup, selection, result mutation or email.
 - Manual recover requires an existing checkpoint, including an exact replacement key. The input `period` accepts a new key or a legacy Sunday with or without the live prefix. It cannot create a draw.
@@ -70,12 +63,12 @@ Chromium runs headlessly on hosted Ubuntu with CAPTURE_CHROME_BINARY=/usr/bin/go
 From the task context directory containing `worktree/`, `test-offline.sh` and `offline.cjs`, run in Bash with Node installed. The wrapper and preload are local validation tools outside the application repository.
 
 ```bash
-bash test-offline.sh scripts/raffle-{schedule,weekly-cloud,production,concurrency,monitor,monitor-alert,incident,email}.test.mjs
+bash test-offline.sh scripts/raffle-{schedule,weekly-cloud,production,concurrency,incident,email}.test.mjs
 ```
 
 The wrapper clears inherited credentials, blocks fetch and socket connections and restricts child processes to Node for this suite. Keep the list explicit. The Git store suite can write commits and push. Workflow mock mode sends actual email. Neither belongs in offline validation.
 
-Expect all tests to pass. The incident fixture covers two manual draws and a rerun in parallel. Expect four independent receipts and no change to the old Sunday record. It also covers same-attempt contention, recovery using identical bytes and key, and legacy recovery. Separate tests cover failure and absence alerts, privacy, authorization and unavailable sources.
+Expect all tests to pass. The incident fixture covers two manual draws and a rerun in parallel. Expect four independent receipts and no change to the old Sunday record. It also covers same-attempt contention, recovery using identical bytes and key, and legacy recovery. Separate tests cover same-attempt contention, recovery and authorization.
 
 ### Separate acceptance procedures outside offline validation
 
