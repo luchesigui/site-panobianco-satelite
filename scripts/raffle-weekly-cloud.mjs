@@ -21,8 +21,7 @@ export function resolveCloudRun(env) {
   return resolveRaffleRun({
     mode: env.RAFFLE_MODE, eventName: env.GITHUB_EVENT_NAME, ref: env.GITHUB_REF,
     period: env.RAFFLE_PERIOD, repository: env.GITHUB_REPOSITORY, workflowRef: env.GITHUB_WORKFLOW_REF,
-    sha: env.GITHUB_SHA, cron: env.RAFFLE_CRON, runId: env.GITHUB_RUN_ID,
-    attempt: env.GITHUB_RUN_ATTEMPT, production: env.RAFFLE_PRODUCTION_ENABLED,
+    sha: env.GITHUB_SHA, runId: env.GITHUB_RUN_ID, attempt: env.GITHUB_RUN_ATTEMPT,
   });
 }
 
@@ -32,12 +31,6 @@ async function main() {
   if (flags.some(flag => flag !== '--authorize-only')) throw new Error('Unknown option.');
   const config = resolveCloudRun(process.env);
   if (process.argv.includes('--authorize-only')) return;
-  if (config.mode === 'watchdog') {
-    // There is no single Sunday checkpoint to read. Only the independent
-    // simulation has per-attempt readers. Never claim delivery from this job.
-    console.log(JSON.stringify({status: 'watchdog_simulation_only', deliveryChecked: false}));
-    return;
-  }
   // Pace the paginated active-member load to respect EVO request limits.
   const evoOptions={dns:process.env.EVO_DNS,token:process.env.EVO_TOKEN,branchId:process.env.EVO_BRANCH_ID,fetchImpl:async (...args)=>{await new Promise(resolve=>setTimeout(resolve,2200));return fetch(...args);}};
   const loadLive=()=>fetchEligibleMembers({...evoOptions,checkFinances:false});
@@ -90,7 +83,7 @@ async function main() {
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
   main().catch(error=>{
-    const mode = ['live','watchdog','mock','preflight','recover','replace'].includes(process.env.RAFFLE_MODE)
+    const mode = ['live','mock','preflight','recover','replace'].includes(process.env.RAFFLE_MODE)
       ? process.env.RAFFLE_MODE : 'unknown';
     console.error(JSON.stringify({status:'failed',stage,mode,reason:/^[A-Z_]+$/.test(error.safeReason||'')?error.safeReason:'CHECK_PRIVATE_STATE_AND_WORKFLOW'}));
     process.exitCode=1;

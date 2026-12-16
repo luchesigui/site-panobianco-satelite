@@ -17,10 +17,10 @@ The manual live input `period` is an optional reference date such as `2026-12-13
 
 ## Alerts and monitoring
 
-Bianca's external Hermes routines observe GitHub runs and private receipts, alert Guilherme and announce the confirmed result in WhatsApp. The workflow runner logs sanitized failure codes and sends no operational alert. Alerting is separate from result delivery, including the existing TESTE delivery in the hosted mock.
+Bianca's external routines observe GitHub runs and private receipts, alert Guilherme and announce the confirmed result in WhatsApp. The workflow runner logs sanitized failure codes and sends no operational alert. Alerting is separate from result delivery, including the existing TESTE delivery in the hosted mock.
 
 ## Schedule
-`weekly-raffle.yml` is manual-dispatch only. Bianca's cron in the Hermes Bianca profile dispatches Sunday 11:00 America/Sao_Paulo and monitors results. GitHub's native schedule, schedule keepalive and watchdog job are intentionally absent, so only one scheduler can trigger a weekly draw. Grok Bot must not trigger or announce raffles. No production variable gates a manual live dispatch.
+`weekly-raffle.yml` is manual-dispatch only. Bianca's external scheduler dispatches Sunday 11:00 America/Sao_Paulo and monitors results. GitHub's native schedule, schedule keepalive and watchdog job are intentionally absent, so only one scheduler can trigger a weekly draw. No production variable gates a manual live dispatch.
 
 The application source stays in this public repository. Only operational state lives in `luchesigui/panobianco-raffle-state`, which must remain private. The runner refuses an unexpected state remote or a repository visible through the unauthenticated public API.
 
@@ -68,7 +68,7 @@ bash test-offline.sh scripts/raffle-{schedule,weekly-cloud,production,concurrenc
 
 The wrapper clears inherited credentials, blocks fetch and socket connections and restricts child processes to Node for this suite. Keep the list explicit. The Git store suite can write commits and push. Workflow mock mode sends actual email. Neither belongs in offline validation.
 
-Expect all tests to pass. The incident fixture covers two manual draws and a rerun in parallel. Expect four independent receipts and no change to the old Sunday record. It also covers same-attempt contention, recovery using identical bytes and key, and legacy recovery. Separate tests cover same-attempt contention, recovery and authorization.
+Expect all tests to pass. The incident fixture covers two manual draws and a rerun in parallel. Expect four independent receipts and no change to the old Sunday record. Separate tests cover same-attempt contention, recovery and authorization.
 
 ### Separate acceptance procedures outside offline validation
 
@@ -87,4 +87,4 @@ PR #21 was merged into main (implementation merge a2bcc279f999c77ee142210a4bd539
 
 Cloud preflight run 42856949403 on main successfully fetched the complete eligible pool without selecting a winner or sending an email. Cutover was verified on 2026-11-10: the old local Hermes raffle job was paused and read back, then RAFFLE_PRODUCTION_ENABLED was set to true and read back; the default-branch weekly workflow was active. Next configured Sunday: 2026-11-15 at 11:00 America/Sao_Paulo. No live draw was performed during migration tests.
 
-The initial legacy mock-only acceptance run 42848219123 attempt 3 also passed. These are verification records, not a substitute for checking current workflow/gate/state before any future rollback.
+The initial legacy mock-only acceptance run 42848219123 attempt 3 also passed. These are verification records, not a substitute for checking current workflow/state before any future rollback.

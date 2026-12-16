@@ -11,7 +11,7 @@ on:
         options: [mock, preflight, live, recover, replace]
         default: mock
       period:
-        description: 'Live optional reference YYYY-MM-DD. Recover/replace target live-run-ID-ATTEMPT or legacy Sunday YYYY-MM-DD'
+        description: 'Live optional reference YYYY-MM-DD. Recover/replace target live-run-ID-ATTEMPT or legacy YYYY-MM-DD/live-YYYY-MM-DD'
         type: string
         required: false
   push:
