@@ -186,8 +186,8 @@ export async function POST(request: NextRequest) {
 			};
 
 			const planLabels: Record<string, string> = {
-				orange: "Orange Anual (R$ 119,90)",
-				platinum_rec: "Platinum Recorrente (R$ 139,90)",
+				orange: "Orange Anual (R$ 134,90)",
+				platinum_rec: "Platinum Recorrente (R$ 154,90)",
 				platinum_month: "Platinum Mensal (R$ 159,90)",
 				too_expensive: "E-book (Planos caros)",
 			};

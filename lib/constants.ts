@@ -45,15 +45,15 @@ export const PLANS = {
 	orange: {
 		label: "Orange Anual",
 		description: "Plano com fidelidade de 12 meses.",
-		price: 119.9,
-		priceDisplay: "R$ 119,90/mês",
+		price: 134.9,
+		priceDisplay: "R$ 134,90/mês",
 		badge: null as string | null,
 	},
 	platinum: {
 		label: "Plano Platinum (recorrente)",
 		description: "Débito automático, sem taxas e sem fidelidade.",
-		price: 139.9,
-		priceDisplay: "R$ 139,90/mês",
+		price: 154.9,
+		priceDisplay: "R$ 154,90/mês",
 		badge: "MAIS VANTAJOSO" as string | null,
 	},
 } as const;

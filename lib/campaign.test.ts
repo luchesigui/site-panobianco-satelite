@@ -126,7 +126,7 @@ describe("conteúdo das fases", () => {
 			assert.equal(c.secondaryCta.href, "/planos#platinum");
 			assert.equal(c.secondaryCta.label, "Conhecer o Platinum");
 			assert.equal(c.primaryCtaLabel, "Agendar aula experimental grátis");
-			assert.ok(c.image.startsWith("/images/"));
+			assert.equal(c.image, "/images/fachada.webp");
 		}
 	});
 });

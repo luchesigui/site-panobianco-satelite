@@ -149,7 +149,7 @@ export default async function Planos() {
 												</span>
 											</p>
 											<p className="mt-2 text-xs text-white/90">
-												R$ 119,90/mês a partir da 2ª mensalidade
+												R$ 134,90/mês a partir da 2ª mensalidade
 											</p>
 											<span className="selo-chanfrado mt-2 inline-block bg-pb-black px-2.5 py-1 text-[11px] uppercase tracking-wider text-white">
 												Válido até 30/06/2026

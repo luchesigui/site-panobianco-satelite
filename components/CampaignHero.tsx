@@ -75,7 +75,7 @@ export default function CampaignHero({ children }: CampaignHeroProps) {
 					src={c.image}
 					alt={c.imageAlt}
 					fill
-					className="object-cover object-left"
+					className="object-cover"
 					priority
 					unoptimized
 					sizes="100vw"
@@ -85,27 +85,6 @@ export default function CampaignHero({ children }: CampaignHeroProps) {
 				<div
 					className={`shape-chanfrado relative mt-20 w-full max-w-2xl overflow-hidden px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16 ${panel}`}
 				>
-					{c.festive && (
-						<>
-							{/* Fitas de presente: faixas brancas em 45º nos cantos. */}
-							<span
-								aria-hidden="true"
-								className="pointer-events-none absolute -right-10 top-6 block h-4 w-40 rotate-45 bg-white"
-							/>
-							<span
-								aria-hidden="true"
-								className="pointer-events-none absolute -right-10 top-12 block h-2 w-40 rotate-45 bg-pb-grena"
-							/>
-							<span
-								aria-hidden="true"
-								className="pointer-events-none absolute -left-12 bottom-6 block h-4 w-40 rotate-45 bg-white"
-							/>
-							<span
-								aria-hidden="true"
-								className="pointer-events-none absolute -left-12 bottom-12 block h-2 w-40 rotate-45 bg-pb-grena"
-							/>
-						</>
-					)}
 					<p className="selo-chanfrado mb-6 inline-block bg-white px-3 py-1 text-xs uppercase tracking-wide text-pb-orange-warm">
 						{c.offer.plan}
 					</p>

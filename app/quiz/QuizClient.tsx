@@ -572,13 +572,13 @@ const STEPS: Step[] = [
 		question: "Qual dessas opções melhor condiz com seu momento atual?",
 		options: [
 			{
-				label: "Orange — R$ 119,90/mês · contrato anual",
+				label: "Orange — R$ 134,90/mês · contrato anual",
 				value: "orange",
 				emoji: "🟠",
 				sublabel: "Mais econômico, menor custo mensal",
 			},
 			{
-				label: "Platinum Recorrente — R$ 139,90/mês",
+				label: "Platinum Recorrente — R$ 154,90/mês",
 				value: "platinum_rec",
 				emoji: "🥇",
 				sublabel: "Mensal automático · cancele quando quiser",

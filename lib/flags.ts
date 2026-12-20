@@ -6,7 +6,7 @@ export const promoOrangeFlag = flag<boolean>({
 	defaultValue: false,
 	description: "A/B test: Orange Anual R$0,99 primeira mensalidade em /planos",
 	options: [
-		{ value: false, label: "Variante A — preço normal R$119,90" },
+		{ value: false, label: "Variante A — preço normal R$134,90" },
 		{ value: true, label: "Variante B — promoção R$0,99 primeiro mês" },
 	],
 	async decide({ cookies, headers }) {

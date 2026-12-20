@@ -14,8 +14,8 @@ const GOAL_LABELS: Record<string, string> = {
 };
 
 const PLAN_LABELS: Record<string, string> = {
-	orange: "Orange Anual (R$ 119,90)",
-	platinum_rec: "Platinum Recorrente (R$ 139,90)",
+	orange: "Orange Anual (R$ 134,90)",
+	platinum_rec: "Platinum Recorrente (R$ 154,90)",
 	platinum_month: "Platinum Mensal (R$ 159,90)",
 	too_expensive: "Achou caro (fluxo ebook)",
 };

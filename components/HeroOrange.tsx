@@ -105,7 +105,7 @@ export default function HeroOrange({ CDN, CTA_HREF }: HeroOrangeProps) {
 						disponibilidade da unidade escolhida. Para matrículas realizadas no
 						balcão ou outros canais, o valor promocional será de R$ 9,90 no
 						primeiro mês do Plano Orange Anual recorrente. A partir da segunda
-						mensalidade, o valor será de R$ 119,90/mês.
+						mensalidade, o valor será de R$ 134,90/mês.
 					</p>
 				</div>
 			</div>

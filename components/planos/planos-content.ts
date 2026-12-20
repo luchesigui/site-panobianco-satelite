@@ -20,7 +20,7 @@ export interface RecurringPlan {
 export const PLATINUM_PLAN: RecurringPlan = {
 	key: "platinum",
 	name: "Platinum",
-	price: "R$ 139,90",
+	price: "R$ 154,90",
 	href: "/checkout/platinum",
 	benefits: [
 		"Musculação e Cardio",
@@ -42,7 +42,7 @@ export const PLATINUM_PLAN: RecurringPlan = {
 export const ORANGE_PLAN: RecurringPlan = {
 	key: "orange",
 	name: "Orange Anual",
-	price: "R$ 119,90",
+	price: "R$ 134,90",
 	href: "/checkout/orange",
 	benefits: [
 		"Musculação e Cardio",

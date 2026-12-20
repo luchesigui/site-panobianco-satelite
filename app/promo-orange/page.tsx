@@ -156,7 +156,7 @@ export default function PromoOrange() {
 									margin: "8px 0 0",
 								}}
 							>
-								*R$ 119,90 a partir da segunda mensalidade
+								*R$ 134,90 a partir da segunda mensalidade
 							</p>
 						</div>
 

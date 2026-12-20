@@ -49,9 +49,9 @@ test("convidados aparecem em Orange e Platinum, sem exclusividade", () => {
 	}
 });
 
-test("preços e rótulos preservados", () => {
-	assert.equal(PLATINUM_PLAN.price, "R$ 139,90");
-	assert.equal(ORANGE_PLAN.price, "R$ 119,90");
+test("preços recorrentes reajustados e avulso preservado", () => {
+	assert.equal(PLATINUM_PLAN.price, "R$ 154,90");
+	assert.equal(ORANGE_PLAN.price, "R$ 134,90");
 	assert.equal(AVULSO_PLAN.price, "R$ 159,90");
 });
 

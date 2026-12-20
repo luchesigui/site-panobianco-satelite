@@ -34,7 +34,7 @@ export interface CampaignContent {
 	title: string;
 	subtitle: string;
 	description: string;
-	/** Fitas e detalhes natalinos. */
+	/** Paleta sazonal do painel. */
 	festive: boolean;
 	image: string;
 	imageAlt: string;
@@ -68,8 +68,8 @@ export const CAMPAIGNS: Record<CampaignPhase, CampaignContent> = {
 		subtitle: "fechado com a turma.",
 		description: "Convide quem você gosta para treinar com você.",
 		festive: true,
-		image: "/images/modalidades/treino-personalizado.webp",
-		imageAlt: "Professor acompanhando aluno no treino na Panobianco",
+		image: "/images/fachada.webp",
+		imageAlt: "Fachada da Panobianco Jardim Satélite",
 		...SHARED,
 	},
 	janeiro: {
@@ -77,8 +77,8 @@ export const CAMPAIGNS: Record<CampaignPhase, CampaignContent> = {
 		subtitle: "Comunidade que treina junto",
 		description: "Volte no seu ritmo e traga os amigos para treinar com você.",
 		festive: false,
-		image: "/images/modalidades/musculacao.webp",
-		imageAlt: "Aluna treinando musculação na Panobianco",
+		image: "/images/fachada.webp",
+		imageAlt: "Fachada da Panobianco Jardim Satélite",
 		...SHARED,
 	},
 };
