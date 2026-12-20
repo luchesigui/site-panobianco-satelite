@@ -564,3 +564,23 @@
 		padding-bottom: 6rem;
 	}
 }
+
+/* Natal: neve decorativa (components/NatalSnow.tsx). Reversivel. */
+@keyframes natal-fall {
+	from {
+		transform: translate3d(0, -5vh, 0);
+	}
+	50% {
+		transform: translate3d(14px, 55vh, 0);
+	}
+	to {
+		transform: translate3d(-6px, 110vh, 0);
+	}
+}
+.natal-flake {
+	top: 0;
+	opacity: 0.8;
+	animation-name: natal-fall;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}

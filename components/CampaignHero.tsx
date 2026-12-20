@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import NatalSnow from "@/components/NatalSnow";
 import SchedulingLink from "@/components/SchedulingLink";
 import {
 	CAMPAIGNS,
@@ -80,6 +81,7 @@ export default function CampaignHero({ children }: CampaignHeroProps) {
 					unoptimized
 					sizes="100vw"
 				/>
+				<NatalSnow />
 			</div>
 			<div className="container-main relative z-10 flex w-full justify-end">
 				<div
