@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import Logo from "@/components/Logo";
 import NatalHat from "@/components/NatalHat";
+import NatalPile from "@/components/NatalPile";
 import { trackQuizCtaClicked, trackWhatsappClicked } from "@/lib/analytics";
 import { WHATSAPP_AULA_EXPERIMENTAL } from "@/lib/constants";
 
@@ -42,18 +43,25 @@ export default function Header() {
 				</nav>
 
 				<div className="flex items-center gap-4">
-					<Link
-						href={WHATSAPP_AULA_EXPERIMENTAL}
-						className="botao-chanfrado-nav hidden items-center justify-center bg-pb-orange px-5 py-2.5 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-pb-orange-warm md:inline-flex"
-						target="_blank"
-						rel="noopener noreferrer"
-						onClick={() =>
-							trackWhatsappClicked("header_cta", "aula_experimental")
-						}
-					>
-						Agendar aula experimental
-					</Link>
+					<span className="relative hidden md:inline-flex">
+						<Link
+							href={WHATSAPP_AULA_EXPERIMENTAL}
+							className="botao-chanfrado-nav inline-flex items-center justify-center bg-pb-orange px-5 py-2.5 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-pb-orange-warm"
+							target="_blank"
+							rel="noopener noreferrer"
+							onClick={() =>
+								trackWhatsappClicked("header_cta", "aula_experimental")
+							}
+						>
+							Agendar aula experimental
+						</Link>
+						<NatalPile
+							variant="button"
+							className="bottom-full left-0 h-2.5 w-full"
+						/>
+					</span>
 				</div>
+				<NatalPile variant="header" className="bottom-0 left-0 h-3.5 w-full" />
 
 				<button
 					type="button"

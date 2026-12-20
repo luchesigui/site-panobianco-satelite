@@ -565,22 +565,53 @@
 	}
 }
 
-/* Natal: neve decorativa (components/NatalSnow.tsx). Reversivel. */
+/* Natal: neve decorativa (NatalSnow.tsx, NatalPile.tsx). Reversivel. */
 @keyframes natal-fall {
-	from {
-		transform: translate3d(0, -5vh, 0);
+	0% {
+		transform: translate3d(0, -6vh, 0) rotate(0deg);
+	}
+	25% {
+		transform: translate3d(var(--natal-sway), 24vh, 0) rotate(45deg);
 	}
 	50% {
-		transform: translate3d(14px, 55vh, 0);
+		transform: translate3d(calc(var(--natal-sway) * -0.4), 52vh, 0)
+			rotate(100deg);
 	}
-	to {
-		transform: translate3d(-6px, 110vh, 0);
+	75% {
+		transform: translate3d(calc(var(--natal-sway) * 0.8), 80vh, 0)
+			rotate(150deg);
+	}
+	100% {
+		transform: translate3d(calc(var(--natal-sway) * -0.2), 108vh, 0)
+			rotate(200deg);
 	}
 }
 .natal-flake {
 	top: 0;
-	opacity: 0.8;
 	animation-name: natal-fall;
 	animation-timing-function: linear;
 	animation-iteration-count: infinite;
+	box-shadow: 0 0 2px rgba(51, 0, 0, 0.35);
+}
+.natal-crystal {
+	box-shadow: none;
+	filter: drop-shadow(0 0 1.5px rgba(51, 0, 0, 0.4));
+}
+@keyframes natal-grow {
+	from {
+		transform: scaleY(0);
+	}
+	to {
+		transform: scaleY(1);
+	}
+}
+.natal-pile {
+	transform-origin: bottom;
+	animation: natal-grow 8s ease-in-out both;
+	filter: drop-shadow(0 -1px 1px rgba(51, 0, 0, 0.18));
+}
+@media (prefers-reduced-motion: reduce) {
+	.natal-pile {
+		animation: none;
+	}
 }
