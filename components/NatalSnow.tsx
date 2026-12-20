@@ -13,7 +13,6 @@ type Flake = {
 	sw: number;
 	o: number;
 	crystal: boolean;
-	m: boolean;
 };
 
 // Gerador determinístico (sem Math.random): mesmo resultado no servidor e no
@@ -37,7 +36,6 @@ function buildFlakes(count: number): Flake[] {
 			sw: (rnd() < 0.5 ? -1 : 1) * (12 + rnd() * 34),
 			o: 0.72 + rnd() * 0.28,
 			crystal,
-			m: i % 2 === 0,
 		};
 	});
 }
@@ -56,7 +54,7 @@ export default function NatalSnow() {
 	return (
 		<div
 			aria-hidden="true"
-			className="pointer-events-none fixed inset-0 z-[2147483000] overflow-hidden motion-reduce:hidden"
+			className="natal-desktop pointer-events-none fixed inset-0 z-[2147483000] overflow-hidden motion-reduce:hidden"
 		>
 			{FLAKES.map((f) => {
 				const style = {
@@ -68,7 +66,7 @@ export default function NatalSnow() {
 					animationDelay: `-${f.l}s`,
 					"--natal-sway": `${f.sw}px`,
 				} as CSSProperties;
-				const cls = `natal-flake absolute ${f.m ? "" : "hidden sm:block"}`;
+				const cls = "natal-flake absolute";
 				return f.crystal ? (
 					<svg
 						key={f.id}

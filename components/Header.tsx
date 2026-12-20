@@ -7,6 +7,7 @@ import { useState } from "react";
 import Logo from "@/components/Logo";
 import NatalHat from "@/components/NatalHat";
 import NatalPile from "@/components/NatalPile";
+import { useNatalWindow } from "@/hooks/useNatalWindow";
 import { trackQuizCtaClicked, trackWhatsappClicked } from "@/lib/analytics";
 import { WHATSAPP_AULA_EXPERIMENTAL } from "@/lib/constants";
 
@@ -21,9 +22,12 @@ const navigation = [
 
 export default function Header() {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+	const natal = useNatalWindow();
 
 	return (
-		<header className="fixed top-0 left-0 right-0 z-50 h-20 border-b border-white/10 bg-pb-black/95 backdrop-blur-md">
+		<header
+			className={`fixed top-0 left-0 right-0 z-50 h-20 bg-pb-black/95 backdrop-blur-md ${natal ? "" : "border-b border-white/10"}`}
+		>
 			<div className="container-main flex h-full items-center justify-between">
 				<div className="relative">
 					<Logo width={146} height={27} variant="light-on-dark" />
@@ -57,7 +61,7 @@ export default function Header() {
 						</Link>
 						<NatalPile
 							variant="button"
-							className="bottom-full left-0 h-2.5 w-full"
+							className="bottom-full left-[10px] h-2.5 w-[calc(100%-20px)]"
 						/>
 					</span>
 				</div>

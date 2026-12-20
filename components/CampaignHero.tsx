@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import NatalPile from "@/components/NatalPile";
 import SchedulingLink from "@/components/SchedulingLink";
 import {
 	CAMPAIGNS,
@@ -107,17 +106,11 @@ export default function CampaignHero({ children }: CampaignHeroProps) {
 					</ul>
 
 					<div className="mt-8 flex flex-col gap-4 sm:flex-row">
-						<div className="relative flex md:contents">
-							<NatalPile
-								variant="button"
-								className="bottom-full left-0 h-3 w-full md:hidden"
-							/>
-							<SchedulingLink
-								className={`botao-chanfrado inline-flex flex-1 items-center justify-center px-6 py-4 text-center text-sm uppercase tracking-wide transition-colors sm:flex-none sm:px-8 ${primaryCta}`}
-							>
-								{c.primaryCtaLabel}
-							</SchedulingLink>
-						</div>
+						<SchedulingLink
+							className={`botao-chanfrado inline-flex items-center justify-center px-6 py-4 text-center text-sm uppercase tracking-wide transition-colors sm:px-8 ${primaryCta}`}
+						>
+							{c.primaryCtaLabel}
+						</SchedulingLink>
 						<Link
 							href={c.secondaryCta.href}
 							className={`botao-chanfrado inline-flex items-center justify-center px-6 py-4 text-center text-sm uppercase tracking-wide transition-colors sm:px-8 ${secondaryCta}`}

@@ -607,11 +607,24 @@
 }
 .natal-pile {
 	transform-origin: bottom;
-	animation: natal-grow 8s ease-in-out both;
+	animation: natal-grow 16s ease-in-out 6s both;
 	filter: drop-shadow(0 -1px 1px rgba(51, 0, 0, 0.18));
 }
 @media (prefers-reduced-motion: reduce) {
+	.natal-flake {
+		display: none;
+		animation: none;
+	}
 	.natal-pile {
 		animation: none;
+	}
+}
+/* Neve e acúmulos só em desktop (>= 1024px, ponteiro fino com hover). */
+.natal-desktop {
+	display: none;
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+	.natal-desktop {
+		display: block;
 	}
 }

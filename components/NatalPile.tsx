@@ -18,7 +18,7 @@ const SHAPES: Record<Variant, { viewBox: string; d: string }> = {
 };
 
 /**
- * Acúmulo de neve (cresce em ~8s) sobre uma borda. Decorativo, sem cliques.
+ * Acúmulo de neve (começa após 6s e cresce em 16s; só desktop) sobre uma borda. Decorativo, sem cliques.
  * O pai precisa ser `relative`. Só na janela natalina.
  */
 export default function NatalPile({
@@ -38,7 +38,7 @@ export default function NatalPile({
 			focusable="false"
 			viewBox={shape.viewBox}
 			preserveAspectRatio="none"
-			className={`natal-pile pointer-events-none absolute ${className}`}
+			className={`natal-pile natal-desktop pointer-events-none absolute ${className}`}
 		>
 			<path d={shape.d} fill="#fff" />
 		</svg>
