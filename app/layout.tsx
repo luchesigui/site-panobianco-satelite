@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Montserrat, Roboto } from "next/font/google";
 import localFont from "next/font/local";
 import Script from "next/script";
 
@@ -102,27 +101,6 @@ const brandFont = localFont({
 });
 
 // Famílias legadas: consumidas exclusivamente por /promo-orange e HeroOrange.
-// Não usar em superfícies novas — a marca 2026 é monotipográfica.
-const bebasNeue = Bebas_Neue({
-	weight: "400",
-	subsets: ["latin"],
-	display: "swap",
-	variable: "--font-bebas-neue",
-});
-
-const montserrat = Montserrat({
-	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"],
-	display: "swap",
-	variable: "--font-montserrat",
-});
-
-const roboto = Roboto({
-	subsets: ["latin"],
-	weight: ["300", "400"],
-	display: "swap",
-	variable: "--font-roboto",
-});
 
 export const metadata: Metadata = {
 	title: {
@@ -164,10 +142,7 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html
-			lang="pt-BR"
-			className={`${brandFont.variable} ${bebasNeue.variable} ${montserrat.variable} ${roboto.variable}`}
-		>
+		<html lang="pt-BR" className={brandFont.variable}>
 			<head>
 				<link rel="preconnect" href="https://cdn.prod.website-files.com" />
 				<link rel="dns-prefetch" href="https://cdn.prod.website-files.com" />

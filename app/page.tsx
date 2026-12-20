@@ -3,8 +3,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import CampaignHero from "@/components/CampaignHero";
 import ContactCtaSection from "@/components/ContactCtaSection";
-import PlanCTAButton from "@/components/PlanCTAButton";
+import PlanCard from "@/components/planos/PlanCard";
+import {
+	ORANGE_PLAN,
+	PLANOS_PLATINUM_ID,
+	PLATINUM_PLAN,
+} from "@/components/planos/planos-content";
 import QuizCtaBanner from "@/components/QuizCtaBanner";
 import SchedulingLink from "@/components/SchedulingLink";
 import { SITE_URL } from "@/lib/constants";
@@ -141,55 +147,6 @@ const avatarUrls = [
 	"https://lh3.googleusercontent.com/a-/ALV-UjXzmGDXAj6KBOJpLFXhHVDzT8y6jQA9GwiokrSg5I14azjyNqZ6Uw=w72-h72-p-rp-mo-br100",
 ];
 
-// Seção de planos espelhada do site da rede
-// (panobiancoacademia.com.br/experiencia-panobianco).
-// `terms` está na ordem de leitura da grade de duas colunas do rodapé do card.
-const homePlans = [
-	{
-		key: "orange" as const,
-		name: "Orange",
-		price: "R$ 119,90",
-		href: "/checkout/orange",
-		surface: "bg-pb-orange",
-		benefits: [
-			"Musculação e Cardio",
-			"Aulas coletivas",
-			"Panobianco App",
-			"Até 5 convidados por mês",
-			"Avaliação gratuita",
-			"Até 4 acessos mensais a outras unidades (Exceto unidades Select e CT)",
-		],
-		terms: [
-			"Fidelidade de 12 meses",
-			"Sem taxa de adesão",
-			"Taxa de cancelamento",
-			"Pagamento ANUAL por crédito recorrente",
-		],
-	},
-	{
-		key: "platinum" as const,
-		name: "Platinum",
-		price: "R$ 139,90",
-		href: "/checkout/platinum",
-		surface: "bg-pb-grena",
-		benefits: [
-			"Musculação e Cardio",
-			"Aulas coletivas",
-			"Panobianco App",
-			"Até 5 convidados por mês",
-			"Avaliação gratuita",
-			"Acesso ilimitado a todas unidades Panobianco (Exceto unidades Select e CT)",
-			"Até 4 acessos mensais a outras unidades CT",
-		],
-		terms: [
-			"Sem fidelidade",
-			"Sem taxa de adesão",
-			"Sem taxa de cancelamento",
-			"Pagamento MENSAL por crédito recorrente",
-		],
-	},
-];
-
 const whyUsImage = "/images/panobianco-jardim-satelite.webp";
 
 const mapImage = "/images/av-cidade-jardim-391.webp";
@@ -218,77 +175,79 @@ export default function Home() {
 					__html: JSON.stringify(localBusinessReviewsSchema),
 				}}
 			/>
-			{/* Hero */}
-			{/* Foto limpa, sem véu: todo o conteúdo vive dentro do módulo
-			    hexagonal laranja, encostado à direita. */}
-			<section className="relative flex min-h-screen items-center overflow-hidden pt-20">
-				<div className="absolute inset-0 z-0">
-					<Image
-						src={heroImage}
-						alt="Academia moderna Panobianco"
-						fill
-						className="object-cover"
-						priority
-						unoptimized
-						sizes="100vw"
-					/>
-				</div>
-				<div className="container-main relative z-10 flex w-full justify-end">
-					<div className="shape-chanfrado mt-20 w-full max-w-2xl bg-pb-orange px-10 py-14 text-white lg:px-14 lg:py-16">
-						<h1 className="mb-6 text-[3.5rem] leading-[0.96] tracking-tight">
-							O treino que você procura, aqui tem.
-						</h1>
-						<p className="text-[1.5rem] leading-tight">
-							Feitos de força e vontade. Estrutura, equipamento e gente que
-							acompanha, um passo de cada vez, até não parar mais.
-						</p>
-						<div className="mt-8 flex flex-col gap-4 sm:flex-row">
-							<SchedulingLink className="botao-chanfrado inline-flex items-center justify-center bg-white px-8 py-4 text-sm uppercase tracking-wide text-pb-orange-warm transition-colors hover:bg-pb-off-white">
-								Agendar aula experimental
-							</SchedulingLink>
-							<Link
-								href="/#planos"
-								className="botao-chanfrado inline-flex items-center justify-center bg-pb-black px-8 py-4 text-sm uppercase tracking-wide text-white transition-colors hover:bg-pb-grena"
-							>
-								Ver Planos
-							</Link>
-						</div>
-						<div className="mt-10 flex items-center gap-6">
-							{/* O clip-path corta bordas, então a separação entre os
-							    avatares sobrepostos vem de um octógono laranja por baixo. */}
-							<div className="flex -space-x-2">
-								{avatarUrls.map((url) => (
-									<span
-										key={url}
-										className="shape-octagon-regular size-11 shrink-0 bg-pb-orange p-[3px]"
-									>
-										<Image
-											src={url}
-											alt="Avatar de aluno satisfeito da Panobianco"
-											width={40}
-											height={40}
-											className="shape-octagon-regular size-full object-cover"
-										/>
-									</span>
-								))}
+			<CampaignHero>
+				{/* Hero */}
+				{/* Foto limpa, sem véu: todo o conteúdo vive dentro do módulo
+				    hexagonal laranja, encostado à direita. */}
+				<section className="relative flex min-h-screen items-center overflow-hidden pt-20">
+					<div className="absolute inset-0 z-0">
+						<Image
+							src={heroImage}
+							alt="Academia moderna Panobianco"
+							fill
+							className="object-cover"
+							priority
+							unoptimized
+							sizes="100vw"
+						/>
+					</div>
+					<div className="container-main relative z-10 flex w-full justify-end">
+						<div className="shape-chanfrado mt-20 w-full max-w-2xl bg-pb-orange px-10 py-14 text-white lg:px-14 lg:py-16">
+							<h1 className="mb-6 text-[3.5rem] leading-[0.96] tracking-tight">
+								O treino que você procura, aqui tem.
+							</h1>
+							<p className="text-[1.5rem] leading-tight">
+								Feitos de força e vontade. Estrutura, equipamento e gente que
+								acompanha, um passo de cada vez, até não parar mais.
+							</p>
+							<div className="mt-8 flex flex-col gap-4 sm:flex-row">
+								<SchedulingLink className="botao-chanfrado inline-flex items-center justify-center bg-white px-8 py-4 text-sm uppercase tracking-wide text-pb-orange-warm transition-colors hover:bg-pb-off-white">
+									Agendar aula experimental
+								</SchedulingLink>
+								<Link
+									href="/#planos"
+									className="botao-chanfrado inline-flex items-center justify-center bg-pb-black px-8 py-4 text-sm uppercase tracking-wide text-white transition-colors hover:bg-pb-grena"
+								>
+									Ver Planos
+								</Link>
 							</div>
-							<div>
-								<div className="flex gap-0.5 text-white" title="4.9 estrelas">
-									{[1, 2, 3, 4, 5].map((n) => (
-										<Star
-											key={`hero-star-${n}`}
-											className="size-4 fill-current"
-										/>
+							<div className="mt-10 flex items-center gap-6">
+								{/* O clip-path corta bordas, então a separação entre os
+								    avatares sobrepostos vem de um octógono laranja por baixo. */}
+								<div className="flex -space-x-2">
+									{avatarUrls.map((url) => (
+										<span
+											key={url}
+											className="shape-octagon-regular size-11 shrink-0 bg-pb-orange p-[3px]"
+										>
+											<Image
+												src={url}
+												alt="Avatar de aluno satisfeito da Panobianco"
+												width={40}
+												height={40}
+												className="shape-octagon-regular size-full object-cover"
+											/>
+										</span>
 									))}
 								</div>
-								<p className="text-xs">
-									+2000 alunos satisfeitos no Jardim Satélite
-								</p>
+								<div>
+									<div className="flex gap-0.5 text-white" title="4.9 estrelas">
+										{[1, 2, 3, 4, 5].map((n) => (
+											<Star
+												key={`hero-star-${n}`}
+												className="size-4 fill-current"
+											/>
+										))}
+									</div>
+									<p className="text-xs">
+										+2000 alunos satisfeitos no Jardim Satélite
+									</p>
+								</div>
 							</div>
 						</div>
 					</div>
-				</div>
-			</section>
+				</section>
+			</CampaignHero>
 
 			{/* Features */}
 			<section className="bg-pb-grena py-20 lg:py-28">
@@ -508,66 +467,37 @@ export default function Home() {
 			</section>
 
 			{/* Planos */}
-			{/* Full-bleed em três faixas coladas: chamada em creme, Orange em
-			    laranja e Platinum em grená. Sem chanfro nem container. */}
+			{/* Platinum Recorrente em destaque primeiro, Orange Anual como segunda
+			    opção. Mesma ordem no mobile. */}
 			<section
 				id="planos"
-				className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-[4fr_3fr_3fr]"
+				className="scroll-mt-24 bg-pb-off-white py-20 lg:py-28"
 			>
-				<div className="flex flex-col justify-center bg-pb-off-white px-10 py-20 lg:px-16 lg:py-28">
-					<h2 className="text-[3.5rem] leading-[0.98] tracking-tight text-pb-orange">
+				<div className="container-main">
+					<h2 className="max-w-3xl text-[3.5rem] leading-[0.98] tracking-tight text-pb-orange">
 						Escolha seu plano e comece a treinar.
 					</h2>
-					<p className="mt-10 max-w-xs text-sm leading-snug text-pb-black">
+					<div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr]">
+						<PlanCard
+							plan={PLATINUM_PLAN}
+							featured
+							id={PLANOS_PLATINUM_ID}
+							headingAs="h3"
+						/>
+						<PlanCard plan={ORANGE_PLAN} headingAs="h3" />
+					</div>
+					<p className="mt-8 max-w-xl text-sm leading-snug text-pb-black">
 						*Verifique a disponibilidade dos planos na unidade de sua
-						preferência.
+						preferência. Prefere pagar mês a mês?{" "}
+						<Link
+							href="/planos#planos-grade"
+							className="text-pb-orange-warm underline"
+						>
+							Veja todos os planos
+						</Link>
+						.
 					</p>
 				</div>
-
-				{homePlans.map((plan) => (
-					<div
-						key={plan.key}
-						className={`flex flex-col px-10 py-20 text-white lg:px-12 lg:py-28 ${plan.surface}`}
-					>
-						<h3 className="text-[3.5rem] uppercase leading-[0.98] tracking-tight">
-							Plano
-							<br />
-							{plan.name}
-						</h3>
-
-						<ul className="mt-12 space-y-4">
-							{plan.benefits.map((benefit) => (
-								<li
-									key={benefit}
-									className="flex items-start gap-3 text-sm leading-snug"
-								>
-									<Check className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} />
-									<span>{benefit}</span>
-								</li>
-							))}
-						</ul>
-
-						<p className="mt-auto pt-16 leading-none">
-							<span className="text-[3rem]">{plan.price}</span>
-							<span className="text-sm">/MÊS</span>
-						</p>
-
-						<PlanCTAButton
-							plan={plan.key}
-							href={plan.href}
-							destination="checkout"
-							className="mt-6 flex items-center justify-center rounded-md bg-white px-8 py-4 text-lg text-pb-orange transition-colors hover:bg-pb-off-white"
-						>
-							Contratar agora
-						</PlanCTAButton>
-
-						<div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-white/40 pt-6 text-xs leading-snug">
-							{plan.terms.map((term) => (
-								<span key={term}>{term}</span>
-							))}
-						</div>
-					</div>
-				))}
 			</section>
 
 			{/* Wellhub */}

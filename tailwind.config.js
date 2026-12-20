@@ -91,9 +91,9 @@ module.exports = {
 					"sans-serif",
 				],
 				// Legado: apenas /promo-orange e HeroOrange.
-				bebas: ["var(--font-bebas-neue)", "sans-serif"],
-				montserrat: ["var(--font-montserrat)", "sans-serif"],
-				roboto: ["var(--font-roboto)", "sans-serif"],
+				bebas: ["Bebas Neue", "sans-serif"],
+				montserrat: ["Montserrat", "sans-serif"],
+				roboto: ["Roboto", "sans-serif"],
 			},
 			spacing: {
 				xs: "0.5rem",

@@ -12,6 +12,9 @@
 		"resend:sync-quiz-templates": "tsx scripts/sync-quiz-resend-templates.ts"
 	},
 	"dependencies": {
+		"@fontsource/bebas-neue": "5.3.1",
+		"@fontsource/montserrat": "5.3.1",
+		"@fontsource/roboto": "5.3.1",
 		"@neondatabase/serverless": "^1.1.0",
 		"@vercel/edge-config": "^1.4.3",
 		"@vercel/flags": "^3.1.1",
