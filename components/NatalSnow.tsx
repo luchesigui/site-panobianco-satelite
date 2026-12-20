@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { type CSSProperties, useEffect, useRef } from "react";
 
 import { useNatalWindow } from "@/hooks/useNatalWindow";
 
@@ -42,6 +42,12 @@ function buildFlakes(count: number): Flake[] {
 
 const FLAKES = buildFlakes(54);
 
+// A partir desta rolagem ficam só 8 flocos, distribuídos de forma uniforme.
+const SCROLL_REDUCE_PX = 900;
+const KEPT_FLAKES = new Set([1, 8, 15, 22, 29, 36, 43, 50]);
+const DESKTOP_QUERY =
+	"(min-width: 1024px) and (hover: hover) and (pointer: fine)";
+
 /**
  * Neve decorativa em camada fixa sobre o viewport inteiro (todas as páginas,
  * mesmo após rolar). Não captura cliques. Só na janela natalina
@@ -49,10 +55,55 @@ const FLAKES = buildFlakes(54);
  */
 export default function NatalSnow() {
 	const active = useNatalWindow();
+	const rootRef = useRef<HTMLDivElement>(null);
+
+	// Reduz/restaura flocos pela rolagem mexendo direto no DOM: nenhum rerender
+	// por pixel, e o listener passivo só existe com natal ativo no desktop.
+	useEffect(() => {
+		if (!active) return;
+		const root = rootRef.current;
+		if (!root) return;
+		const mq = window.matchMedia(DESKTOP_QUERY);
+		let reduced: boolean | null = null;
+		let listening = false;
+
+		const apply = () => {
+			const next = window.scrollY >= SCROLL_REDUCE_PX;
+			if (next === reduced) return;
+			reduced = next;
+			const nodes = root.children;
+			for (let i = 0; i < nodes.length; i++) {
+				if (KEPT_FLAKES.has(i)) continue;
+				(nodes[i] as HTMLElement).style.opacity = next
+					? "0"
+					: String(FLAKES[i].o);
+			}
+		};
+
+		const sync = () => {
+			if (mq.matches && !listening) {
+				window.addEventListener("scroll", apply, { passive: true });
+				listening = true;
+			} else if (!mq.matches && listening) {
+				window.removeEventListener("scroll", apply);
+				listening = false;
+			}
+			if (mq.matches) apply();
+		};
+
+		sync();
+		mq.addEventListener("change", sync);
+		return () => {
+			mq.removeEventListener("change", sync);
+			if (listening) window.removeEventListener("scroll", apply);
+		};
+	}, [active]);
+
 	if (!active) return null;
 
 	return (
 		<div
+			ref={rootRef}
 			aria-hidden="true"
 			className="natal-desktop pointer-events-none fixed inset-0 z-[2147483000] overflow-hidden motion-reduce:hidden"
 		>
@@ -62,6 +113,7 @@ export default function NatalSnow() {
 					width: f.s,
 					height: f.s,
 					opacity: f.o,
+					transition: KEPT_FLAKES.has(f.id) ? undefined : "opacity 500ms ease",
 					animationDuration: `${f.d}s`,
 					animationDelay: `-${f.l}s`,
 					"--natal-sway": `${f.sw}px`,
