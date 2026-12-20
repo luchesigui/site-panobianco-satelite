@@ -4,6 +4,8 @@
  * mensais a outras CT, convidados em ambos os planos) em um só lugar.
  */
 
+import { PLANS } from "../../lib/constants";
+
 export const PLANOS_PLATINUM_ID = "platinum";
 
 export type RecurringPlanKey = "platinum" | "orange";
@@ -20,7 +22,7 @@ export interface RecurringPlan {
 export const PLATINUM_PLAN: RecurringPlan = {
 	key: "platinum",
 	name: "Platinum",
-	price: "R$ 154,90",
+	price: PLANS.platinum.priceDisplay.replace("/mês", ""),
 	href: "/checkout/platinum",
 	benefits: [
 		"Musculação e Cardio",
@@ -42,7 +44,7 @@ export const PLATINUM_PLAN: RecurringPlan = {
 export const ORANGE_PLAN: RecurringPlan = {
 	key: "orange",
 	name: "Orange Anual",
-	price: "R$ 134,90",
+	price: PLANS.orange.priceDisplay.replace("/mês", ""),
 	href: "/checkout/orange",
 	benefits: [
 		"Musculação e Cardio",
@@ -65,25 +67,6 @@ export const orderedRecurringPlans: RecurringPlan[] = [
 	PLATINUM_PLAN,
 	ORANGE_PLAN,
 ];
-
-export const AVULSO_PLAN = {
-	name: "Avulso",
-	price: "R$ 159,90",
-	description:
-		"Você paga só o mês que usar, por pix, débito ou dinheiro direto na recepção.",
-	benefits: [
-		"Tudo que está incluso no plano recorrente",
-		"Maior controle dos seus pagamentos mensais",
-	],
-	exclude: "Menos praticidade, pois precisa renovar mês a mês",
-	terms: [
-		"Sem contrato",
-		"Sem fidelidade",
-		"Pagamento mensal avulso",
-		"Pix, débito ou dinheiro",
-	],
-	note: "*Renovação presencial mensal diretamente na recepção da academia.",
-};
 
 export const PLANOS_FAQ = [
 	{

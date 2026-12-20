@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-	AVULSO_PLAN,
 	ORANGE_PLAN,
 	orderedRecurringPlans,
 	PLANOS_FAQ,
@@ -13,7 +12,6 @@ import {
 const allText = JSON.stringify({
 	ORANGE_PLAN,
 	PLATINUM_PLAN,
-	AVULSO_PLAN,
 	PLANOS_FAQ,
 });
 
@@ -49,10 +47,9 @@ test("convidados aparecem em Orange e Platinum, sem exclusividade", () => {
 	}
 });
 
-test("preços recorrentes reajustados e avulso preservado", () => {
+test("preços recorrentes reajustados", () => {
 	assert.equal(PLATINUM_PLAN.price, "R$ 154,90");
 	assert.equal(ORANGE_PLAN.price, "R$ 134,90");
-	assert.equal(AVULSO_PLAN.price, "R$ 159,90");
 });
 
 test("sem travessão, sem amarelo e sem conteúdo sazonal", () => {

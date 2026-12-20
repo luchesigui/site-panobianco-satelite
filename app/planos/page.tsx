@@ -4,7 +4,6 @@ import Link from "next/link";
 
 import AbTestImpression from "@/components/AbTestImpression";
 import ContactCtaSection from "@/components/ContactCtaSection";
-import AvulsoDetails from "@/components/planos/AvulsoDetails";
 import PlanCard from "@/components/planos/PlanCard";
 import {
 	ORANGE_PLAN,
@@ -19,7 +18,7 @@ import { promoOrangeFlag } from "@/lib/flags";
 export const metadata: Metadata = {
 	title: "Planos | Panobianco Jardim Satélite",
 	description:
-		"Platinum Recorrente sem fidelidade, Orange Anual e Avulso na unidade Jardim Satélite. Dropa o peso, não a vontade: escolha o plano que cabe na sua rotina.",
+		"Platinum Recorrente sem fidelidade e Orange Anual na unidade Jardim Satélite. Dropa o peso, não a vontade: escolha o plano que cabe na sua rotina.",
 	alternates: { canonical: "/planos" },
 };
 
@@ -28,7 +27,7 @@ const webPageSchema = {
 	"@type": "WebPage",
 	name: "Planos | Panobianco Jardim Satélite",
 	description:
-		"Platinum Recorrente, Orange Anual e Avulso na unidade Jardim Satélite. Escolha o plano que cabe na sua rotina.",
+		"Platinum Recorrente e Orange Anual na unidade Jardim Satélite. Escolha o plano que cabe na sua rotina.",
 	url: `${SITE_URL}/planos`,
 };
 
@@ -123,8 +122,8 @@ export default async function Planos() {
 				</section>
 
 				{/* Planos recorrentes */}
-				{/* Platinum em destaque primeiro, Orange Anual como segunda opção e o
-				    Avulso recolhido abaixo. Mesma ordem no mobile. */}
+				{/* Platinum em destaque primeiro, Orange Anual como segunda opção.
+				    Mesma ordem no mobile. */}
 				<section id="planos-grade" className="bg-pb-off-white pb-12 lg:pb-14">
 					<div className="container-main space-y-8">
 						<div className="grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr]">
@@ -160,7 +159,6 @@ export default async function Planos() {
 								footnote="*Válido para quem não teve contrato promocional nos últimos 12 meses. Em caso de cancelamento antes de 1 ano, multa rescisória de 20% do saldo restante."
 							/>
 						</div>
-						<AvulsoDetails />
 					</div>
 				</section>
 

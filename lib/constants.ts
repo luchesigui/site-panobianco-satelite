@@ -16,9 +16,6 @@ export const WHATSAPP_PHONE = "5512987082269";
 /** Plain WhatsApp chat link */
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_PHONE}`;
 
-/** WhatsApp link with pre-filled message for plano avulso */
-export const WHATSAPP_AVULSO = `https://api.whatsapp.com/send/?phone=${WHATSAPP_PHONE}&text=Ol%C3%A1!%20Gostaria%20de%20saber%20sobre%20o%20plano%20avulso.`;
-
 /** WhatsApp link with pre-filled message for treino personalizado */
 export const WHATSAPP_PERSONAL = `${WHATSAPP_URL}?text=${encodeURIComponent("Olá! Eu vim do site e tenho interesse em um acompanhamento personalizado com um personal.")}`;
 

@@ -9,8 +9,8 @@ import { WHATSAPP_URL } from "@/lib/constants";
 export default function FloatingWhatsApp() {
 	const pathname = usePathname();
 
-	// Hide floating WhatsApp button on Sorteio page for clean recording layout
-	if (pathname === "/sorteio") {
+	// Não cobrir respostas no celular nem interferir na gravação do sorteio.
+	if (pathname === "/sorteio" || pathname === "/quiz") {
 		return null;
 	}
 

@@ -51,8 +51,7 @@ export type WhatsappSource =
 	| "header_cta"
 	| "cta_section_aula"
 	| "cta_section_whatsapp"
-	| "floating_button"
-	| "plan_avulso";
+	| "floating_button";
 
 export const trackWhatsappClicked = (source: WhatsappSource, type: string) =>
 	sendGTMEvent({ event: "whatsapp_clicked", source, type });

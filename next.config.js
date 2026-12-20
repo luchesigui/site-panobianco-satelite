@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-	// trailingSlash: true,
+	// Oferta de junho encerrada. Links antigos devem levar à tabela vigente.
+	async redirects() {
+		return [
+			{ source: "/promo-orange", destination: "/planos", permanent: false },
+		];
+	},
 	images: {
 		unoptimized: false,
 		remotePatterns: [

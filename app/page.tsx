@@ -517,9 +517,8 @@ export default function Home() {
 							className="h-auto w-56 shrink-0"
 						/>
 						<p className="max-w-xl leading-snug">
-							A rede Panobianco é parceira Wellhub no segmento corporativo,
-							seguindo normalmente com o acesso dos seus alunos inscritos em
-							nossos tradicionais Planos Gold e Platinum.
+							A Panobianco Jardim Satélite aceita Wellhub. Confira no aplicativo
+							se o seu benefício inclui a unidade.
 						</p>
 					</div>
 				</div>

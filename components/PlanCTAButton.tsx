@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 
-import { trackPlanCtaClicked, trackWhatsappClicked } from "@/lib/analytics";
+import { trackPlanCtaClicked } from "@/lib/analytics";
 
 interface PlanCTAButtonProps {
-	plan: "orange" | "platinum" | "avulso";
+	plan: "orange" | "platinum";
 	href: string;
 	destination: "checkout" | "whatsapp";
 	className: string;
@@ -21,9 +21,6 @@ export default function PlanCTAButton({
 }: PlanCTAButtonProps) {
 	const trackPlanCta = () => {
 		trackPlanCtaClicked(plan, destination);
-		if (destination === "whatsapp") {
-			trackWhatsappClicked("plan_avulso", "avulso");
-		}
 	};
 
 	if (destination === "checkout") {

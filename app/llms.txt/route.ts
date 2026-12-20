@@ -53,7 +53,6 @@ export function GET() {
 		"|---|---:|---|",
 		"| Orange Anual | R$ 134,90 | Fidelidade de 12 meses (multa de 20% do restante do contrato caso cancele antes) |",
 		"| Platinum Recorrente | R$ 154,90 | Sem fidelidade, débito automático |",
-		"| Avulso | R$ 159,90 | Pagamento mês a mês |",
 		"",
 		"## Horários de Funcionamento",
 		"- Segunda a sexta: 05:00 às 23:00",

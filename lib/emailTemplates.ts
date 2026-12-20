@@ -399,16 +399,10 @@ export const TEMPLATES: Record<TemplateKey, TemplateConfig> = {
 
 // ─── SELECTORS ───────────────────────────────────────────────────────────────
 
-const PLATINUM_MONTH_CTA = {
-	ctaLabel: "Falar com a equipe →",
-	ctaNote: "Nossa equipe responde no WhatsApp. Atendemos de segunda a sábado.",
-} as const;
-
-export function selectCtaContent(
-	key: TemplateKey,
-	plan: string,
-): { ctaLabel: string; ctaNote: string } {
-	if (plan === "platinum_month") return PLATINUM_MONTH_CTA;
+export function selectCtaContent(key: TemplateKey): {
+	ctaLabel: string;
+	ctaNote: string;
+} {
 	const { ctaLabel, ctaNote } = TEMPLATES[key];
 	return { ctaLabel, ctaNote };
 }
@@ -457,8 +451,8 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? SITE_URL;
 export function selectCtaHref(plan: string): string {
 	if (plan === "orange") return `${BASE_URL}/checkout/orange`;
 	if (plan === "platinum_rec") return `${BASE_URL}/checkout/platinum`;
-	if (plan === "platinum_month") {
-		return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent("Olá! Vim pelo quiz e gostaria de assinar o Plano Platinum Mensal.")}`;
+	if (plan === "too_expensive") {
+		return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent("Olá! Vi o e-book no quiz e gostaria de mais informações.")}`;
 	}
-	return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent("Olá! Vi o e-book no quiz e gostaria de mais informações.")}`;
+	return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent("Olá! Vim pelo quiz e gostaria de falar com a equipe.")}`;
 }

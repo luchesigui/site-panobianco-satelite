@@ -14,7 +14,7 @@ import {
 	trackQuizStepCompleted,
 	trackQuizWhatsappClicked,
 } from "@/lib/analytics";
-import { WHATSAPP_PHONE } from "@/lib/constants";
+import { PLANS, WHATSAPP_PHONE } from "@/lib/constants";
 
 // ─── TYPES ────────────────────────────────────────────────────────────────────
 
@@ -572,28 +572,22 @@ const STEPS: Step[] = [
 		question: "Qual dessas opções melhor condiz com seu momento atual?",
 		options: [
 			{
-				label: "Orange — R$ 134,90/mês · contrato anual",
-				value: "orange",
-				emoji: "🟠",
-				sublabel: "Mais econômico, menor custo mensal",
-			},
-			{
-				label: "Platinum Recorrente — R$ 154,90/mês",
+				label: `Platinum Recorrente · ${PLANS.platinum.priceDisplay}`,
 				value: "platinum_rec",
 				emoji: "🥇",
 				sublabel: "Mensal automático · cancele quando quiser",
 			},
 			{
-				label: "Platinum Mensal — R$ 159,90/mês",
-				value: "platinum_month",
-				emoji: "📆",
-				sublabel: "Sem cartão · renova na recepção",
+				label: `Orange Anual · ${PLANS.orange.priceDisplay}`,
+				value: "orange",
+				emoji: "🟠",
+				sublabel: "Contrato anual · menor custo mensal",
 			},
 			{
 				label: "Os planos estão além do meu orçamento agora",
 				value: "too_expensive",
 				emoji: "💬",
-				sublabel: "Tudo bem — temos uma alternativa pra você",
+				sublabel: "Conheça a opção de e-book",
 			},
 		],
 		fieldKey: "plan",
@@ -693,7 +687,6 @@ const RESULT_COPY: Record<string, { headline: string; sub: string }> = {
 const PLAN_LABELS: Record<string, string> = {
 	orange: "Orange Anual",
 	platinum_rec: "Platinum Recorrente",
-	platinum_month: "Platinum Mensal",
 };
 
 const PHASES: { key: Phase; label: string }[] = [
@@ -1226,7 +1219,6 @@ function ScreenSuccess({
 	answers: Answers;
 	resultData: { headline: string; sub: string };
 }) {
-	const planLabel = PLAN_LABELS[answers.plan] ?? "escolhido";
 	const waLink = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
 		`Olá, vim do quiz e gostaria de mais informações.`,
 	)}`;

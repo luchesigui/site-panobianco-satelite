@@ -122,7 +122,7 @@ export async function POST(request: NextRequest) {
 				? `${baseCtaHref}?idProspect=${idProspect}`
 				: baseCtaHref;
 		const tag = tpl.tag.replace("{Nome}", firstName);
-		const { ctaLabel, ctaNote } = selectCtaContent(key, plan);
+		const { ctaLabel, ctaNote } = selectCtaContent(key);
 		const html = buildEmailHtml({
 			firstName,
 			...tpl,
@@ -188,12 +188,11 @@ export async function POST(request: NextRequest) {
 			const planLabels: Record<string, string> = {
 				orange: "Orange Anual (R$ 134,90)",
 				platinum_rec: "Platinum Recorrente (R$ 154,90)",
-				platinum_month: "Platinum Mensal (R$ 159,90)",
 				too_expensive: "E-book (Planos caros)",
 			};
 
 			const goalLabel = goalLabels[goal] || goal;
-			const planLabel = planLabels[plan] || plan;
+			const planLabel = planLabels[plan] || "Não informado";
 
 			await resend.emails.send({
 				from: `Panobianco Quiz <${CONTACT_EMAIL}>`,
