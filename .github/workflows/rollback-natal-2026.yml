@@ -1,0 +1,131 @@
+name: Rollback Natal 2026
+
+# 00:05, 01:05 e 09:05 em São Paulo (UTC-3) de 26/12; o guard abaixo restringe a 2026.
+on:
+  schedule:
+    - cron: "5 3,4,12 26 12 *"
+  workflow_dispatch: # somente dry run (nunca publica)
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: rollback-natal-2026
+  cancel-in-progress: false
+
+env:
+  FIRST: aa2d4cf720397fb6babcf9748faec082623aa53a
+  LAST: 7f00542a33d5c1f85c81356cd16fbb844b16af58
+  WORKFLOW_FILE: rollback-natal-2026.yml
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Guard (data em São Paulo e branch)
+        id: guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          today="$(TZ=America/Sao_Paulo date +%F)"
+          echo "Data em São Paulo: $today"
+          publish=false
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            if [ "$today" != "2026-12-26" ] || [ "$GITHUB_REF" != "refs/heads/main" ]; then
+              echo "Fora de 26/12/2026 ou fora de main; nada a fazer."
+              echo "run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            publish=true
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.run == 'true'
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Reverter os 4 commits do Natal (sem commit)
+        id: revert
+        if: steps.guard.outputs.run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git merge-base --is-ancestor "$FIRST" "$LAST"
+          git merge-base --is-ancestor "$LAST" HEAD
+          count="$(git rev-list --count "$FIRST..$LAST")"
+          merges="$(git rev-list --merges --count "$FIRST..$LAST")"
+          if [ "$count" != "4" ] || [ "$merges" != "0" ]; then
+            echo "::error::Esperados 4 commits sem merges; obtido $count (merges: $merges)."
+            exit 1
+          fi
+
+          if ! git revert --no-commit "$FIRST..$LAST"; then
+            git revert --abort || true
+            # Se o patch original aplica de novo, a campanha já foi removida.
+            if git diff "$FIRST" "$LAST" | git apply --check; then
+              echo "Natal já removido; nada a reverter."
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::error::Conflito ao reverter; parando sem alterar main."
+            exit 1
+          fi
+
+          if git diff --cached --quiet; then
+            git revert --abort 2>/dev/null || git reset --hard HEAD
+            echo "Reversão vazia; já removido."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.revert.outputs.changed == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Testes e build
+        if: steps.revert.outputs.changed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npx tsx lib/campaign.test.ts
+          npx tsx scripts/planos-content.test.ts
+          npm run build
+
+      - name: Publicar reversão em main
+        id: publish
+        if: steps.revert.outputs.changed == 'true' && steps.guard.outputs.publish == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git commit -m "revert(natal): remove touca e neve da campanha de Natal 2026" \
+            -m "Reverte $FIRST..$LAST (4 commits) preservando mudanças posteriores."
+          git push origin HEAD:main
+          local_sha="$(git rev-parse HEAD)"
+          remote_sha="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [ "$local_sha" != "$remote_sha" ]; then
+            echo "::error::SHA remoto ($remote_sha) difere do local ($local_sha)."
+            exit 1
+          fi
+          echo "main publicada em $remote_sha"
+
+      - name: Dry run (sem publicar)
+        if: steps.revert.outputs.changed == 'true' && steps.guard.outputs.publish != 'true'
+        run: echo "Dry run concluído; nada foi publicado."
+
+      - name: Desabilitar este workflow
+        if: steps.guard.outputs.publish == 'true' && (steps.publish.outcome == 'success' || steps.revert.outputs.changed == 'false')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/disable"
