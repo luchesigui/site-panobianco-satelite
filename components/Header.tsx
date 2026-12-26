@@ -5,9 +5,6 @@ import Link from "next/link";
 import { useState } from "react";
 
 import Logo from "@/components/Logo";
-import NatalHat from "@/components/NatalHat";
-import NatalPile from "@/components/NatalPile";
-import { useNatalWindow } from "@/hooks/useNatalWindow";
 import { trackQuizCtaClicked, trackWhatsappClicked } from "@/lib/analytics";
 import { WHATSAPP_AULA_EXPERIMENTAL } from "@/lib/constants";
 
@@ -22,17 +19,11 @@ const navigation = [
 
 export default function Header() {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-	const natal = useNatalWindow();
 
 	return (
-		<header
-			className={`fixed top-0 left-0 right-0 z-50 h-20 bg-pb-black/95 backdrop-blur-md ${natal ? "" : "border-b border-white/10"}`}
-		>
+		<header className="fixed top-0 left-0 right-0 z-50 h-20 border-b border-white/10 bg-pb-black/95 backdrop-blur-md">
 			<div className="container-main flex h-full items-center justify-between">
-				<div className="relative">
-					<Logo width={146} height={27} variant="light-on-dark" />
-					<NatalHat />
-				</div>
+				<Logo width={146} height={27} variant="light-on-dark" />
 
 				<nav className="hidden items-center gap-8 md:flex">
 					{navigation.map((item) => (
@@ -47,25 +38,18 @@ export default function Header() {
 				</nav>
 
 				<div className="flex items-center gap-4">
-					<span className="relative hidden md:inline-flex">
-						<Link
-							href={WHATSAPP_AULA_EXPERIMENTAL}
-							className="botao-chanfrado-nav inline-flex items-center justify-center bg-pb-orange px-5 py-2.5 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-pb-orange-warm"
-							target="_blank"
-							rel="noopener noreferrer"
-							onClick={() =>
-								trackWhatsappClicked("header_cta", "aula_experimental")
-							}
-						>
-							Agendar aula experimental
-						</Link>
-						<NatalPile
-							variant="button"
-							className="bottom-full left-[10px] h-2.5 w-[calc(100%-20px)]"
-						/>
-					</span>
+					<Link
+						href={WHATSAPP_AULA_EXPERIMENTAL}
+						className="botao-chanfrado-nav hidden items-center justify-center bg-pb-orange px-5 py-2.5 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-pb-orange-warm md:inline-flex"
+						target="_blank"
+						rel="noopener noreferrer"
+						onClick={() =>
+							trackWhatsappClicked("header_cta", "aula_experimental")
+						}
+					>
+						Agendar aula experimental
+					</Link>
 				</div>
-				<NatalPile variant="header" className="bottom-0 left-0 h-3.5 w-full" />
 
 				<button
 					type="button"

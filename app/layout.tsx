@@ -6,7 +6,6 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Footer from "@/components/Footer";
 import { GTM_ID } from "@/components/GTM";
 import Header from "@/components/Header";
-import NatalSnow from "@/components/NatalSnow";
 import { IndicationProvider } from "@/contexts/IndicationContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import {
@@ -189,7 +188,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 						<main className="min-h-screen pt-20">{children}</main>
 						<Footer />
 						<FloatingWhatsApp />
-						<NatalSnow />
 					</IndicationProvider>
 				</ThemeProvider>
 			</body>
